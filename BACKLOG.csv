@@ -1,0 +1,6 @@
+Epic,Story,Acceptance criteria,Sprint,Status
+Reports,"As a student I want to post a lost or found item so that others can identify it","Valid type title category location date description; account required; reject future dates",MVP,Implemented local verification
+Discovery,"As a visitor I want to search reports so that I can locate an item","Search text and location; combine type/status; show empty state; no account emails",MVP,Implemented local verification
+Ownership,"As a reporter I want to mark an item returned so that others know it is resolved","Only owner may update; default listing excludes returned; owner may reopen",MVP,Implemented local verification
+Accounts,"As a reporter I want secure sign-in so that others cannot alter my reports","Hashed passwords; sign-in/out; CSRF token checks; ownership checks",MVP,Implemented local verification
+Delivery,"As a reviewer I want reproducible setup so that I can run the MVP","README AI disclosure feature PR tests Docker runtime cloud attempt project links",MVP,In progress
