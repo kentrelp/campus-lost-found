@@ -1,0 +1,27 @@
+name: Verify Campus Lost and Found
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test-and-container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q
+      - run: docker build -t campus-lost-found:ci .
+      - name: Verify container responds
+        run: |
+          docker run -d --name lost-found-ci -p 8080:8080 -e SECRET_KEY=ci-only-example-secret campus-lost-found:ci
+          for n in $(seq 1 30); do
+            if curl -fsS http://localhost:8080/health; then exit 0; fi
+            sleep 1
+          done
+          docker logs lost-found-ci
+          exit 1

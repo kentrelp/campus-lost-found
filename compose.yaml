@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    ports: ['8080:8080']
+    environment:
+      SECRET_KEY: ${SECRET_KEY:?Set a random SECRET_KEY in .env}
+      DATABASE_URL: sqlite:////app/instance/lost_found.db
+    volumes:
+      - lost-found-data:/app/instance
+volumes:
+  lost-found-data:

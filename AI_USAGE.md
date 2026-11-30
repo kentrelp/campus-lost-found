@@ -1,0 +1,13 @@
+# AI assisted development
+
+ChatGPT generated the initial Python application, HTML/CSS, SQLAlchemy models, tests, Docker/Compose configuration, CI workflow, and documentation. The user selected Campus Lost and Found after rejecting the golf, budget, and scheduling directions. No GitHub Copilot use or unaided student implementation is claimed.
+
+## Reused foundations
+
+Generic account, CSRF, database setup, and container patterns were adapted from the earlier AI-assisted local budget prototype. Lost/found reports, public search, privacy boundaries, and owner-only returned/reopened status are the new core. This is not a rename of the financial or golf application.
+
+## Verification and responsibility
+
+The tests run actual Flask routes against isolated SQLite databases. They check password hashing, account access, public browsing, literal search and combined filters, email privacy, owner-only status updates, reopening, invalid input, HTML escaping, CSRF, and persistence across app instances. CI must independently build and start the Docker container. PostgreSQL and cloud behavior need separate verification.
+
+The student should read and explain the code before submitting or demonstrating it. Generated tests are not proof of independent authorship. No earlier development dates, study hours, instructor approval, or successful deployment are implied. No credentials or real reports are included.
