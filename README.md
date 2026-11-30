@@ -2,6 +2,16 @@
 
 A simple campus board for lost and found items. Visitors can search reports; signed-in users can post items and mark their own reports returned. This is the replacement MVP selected by the user on November 29, 2026. Instructor acceptance of a project change is not implied.
 
+## Verified MVP status
+
+Repository: https://github.com/kentrelp/campus-lost-found (public).
+
+Feature PR: https://github.com/kentrelp/campus-lost-found/pull/1
+
+CI evidence: https://github.com/kentrelp/campus-lost-found/actions/runs/46352389738
+
+All 12 local integration tests passed. GitHub Actions also passed the tests, Docker image build, and running-container /health check. The MVP code is being merged through the feature PR. Google Cloud console showed Site Unavailable in this session, and the Atlassian site showed Page unavailable. No Cloud Run service URL, deployment success, public Jira/Confluence link, or time log is claimed. Submission remains incomplete until those external requirements are resolved.
+
 ## Core features
 
 1. Post a Lost or Found report with title, category, date, location, and description.
