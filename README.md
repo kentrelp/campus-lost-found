@@ -2,16 +2,28 @@
 
 A simple campus board for lost and found items. Visitors can search reports; signed-in users can post items and mark their own reports returned. This is the replacement MVP selected by the user on November 29, 2026. Instructor acceptance of a project change is not implied.
 
-## Verified MVP status
+## MVP Status
 
-Repository: https://github.com/kentrelp/campus-lost-found (public).
+Campus Lost and Found is deployed on Google Cloud Run. Users can register, sign in, post lost or found items, search and filter reports, and mark their own reports as returned.
 
-Feature PR: https://github.com/kentrelp/campus-lost-found/pull/1
+## Project Links
 
-CI evidence: https://github.com/kentrelp/campus-lost-found/actions/runs/46352389738
+- Live application: https://campus-lost-found-140340177725.us-central1.run.app
+- Jira board: https://kpsworkspace-43419459.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog
+- Confluence documentation: https://kpsworkspace-43419459.atlassian.net/wiki/spaces/CLF/pages/294913/Project+Overview
+- Feature pull request: https://github.com/kentrelp/campus-lost-found/pull/1
 
-All 12 local integration tests passed. GitHub Actions also passed the tests, Docker image build, and running-container /health check. The MVP code is being merged through the feature PR. Google Cloud console showed Site Unavailable in this session, and the Atlassian site showed Page unavailable. No Cloud Run service URL, deployment success, public Jira/Confluence link, or time log is claimed. Submission remains incomplete until those external requirements are resolved.
+Jira and Confluence require signed-in access. My instructor has been invited. Jira tracking was added after implementation to document and verify the completed MVP.
 
+## Testing and Deployment
+
+The project passed 12 automated tests and a Docker health check in GitHub Actions. I also manually checked the deployed application.
+
+The application uses Docker, Google Cloud Run, and PostgreSQL through Cloud SQL. Production credentials are stored in Google Secret Manager.
+
+## AI Assistance
+
+I used ChatGPT to help with brainstorming, application code, tests, Docker configuration, deployment guidance, and documentation. See AI_USAGE.md for details.
 ## Core features
 
 1. Post a Lost or Found report with title, category, date, location, and description.
