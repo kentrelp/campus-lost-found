@@ -11,3 +11,7 @@ Generic account, CSRF, database setup, and container patterns were adapted from 
 The tests run actual Flask routes against isolated SQLite databases. They check password hashing, account access, public browsing, literal search and combined filters, email privacy, owner-only status updates, reopening, invalid input, HTML escaping, CSRF, and persistence across app instances. CI must independently build and start the Docker container. PostgreSQL and cloud behavior need separate verification.
 
 The student should read and explain the code before submitting or demonstrating it. Generated tests are not proof of independent authorship. No earlier development dates, study hours, instructor approval, or successful deployment are implied. No credentials or real reports are included.
+# Sprint 2 assistance
+
+ChatGPT prepared the GitHub Actions deployment job, staged release shell script, mocked rollback tests and CI/CD documentation. Local tests do not establish a successful automated cloud deployment; retain actual Actions and revision evidence separately. Generated code is identified in the script and test module.
+
