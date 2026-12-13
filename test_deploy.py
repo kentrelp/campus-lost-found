@@ -36,6 +36,7 @@ else: print('{"status":"ok"}')
     curl.chmod(0o755)
     log = tmp_path / 'commands'
     env = {**os.environ, 'PATH': str(tmp_path)+os.pathsep+os.environ['PATH'],
+           'GITHUB_STEP_SUMMARY': str(tmp_path / 'test-summary.md'),
            'COMMAND_LOG': str(log), 'FAKE_STATE': json.dumps(state), 'FAILURE': failure,
            'GCP_PROJECT': 'test', 'GCP_REGION': 'test', 'CLOUD_RUN_SERVICE': 'test',
            'IMAGE': 'test:image', 'GITHUB_RUN_ID': 'test', 'GITHUB_RUN_ATTEMPT': '1'}
