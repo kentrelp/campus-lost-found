@@ -1,5 +1,9 @@
 # Campus Lost and Found
 
+## Sprint 2 automation
+
+See [CICD.md](CICD.md) for workflow behavior, authentication variables, rollback handling and required release evidence. Automated deployment is being implemented; a successful live pipeline run is not yet claimed.
+
 A simple campus board for lost and found items. Visitors can search reports; signed-in users can post items and mark their own reports returned. This is the replacement MVP selected by the user on November 29, 2026. Instructor acceptance of a project change is not implied.
 
 ## MVP Status
