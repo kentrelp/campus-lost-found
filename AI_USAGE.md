@@ -15,3 +15,7 @@ The student should read and explain the code before submitting or demonstrating 
 
 ChatGPT prepared the GitHub Actions deployment job, staged release shell script, mocked rollback tests and CI/CD documentation. Local tests do not establish a successful automated cloud deployment; retain actual Actions and revision evidence separately. Generated code is identified in the script and test module.
 
+# Sprint 3 assistance
+
+ChatGPT generated category-filter wiring, shared report validation, the owner-only edit route and form changes, and regression tests. Review focuses on ownership enforcement, CSRF, consistent validation, and keeping returned status unchanged during edits. Live deployment and student review must be recorded separately from local test results.
+
