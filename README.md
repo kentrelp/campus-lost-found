@@ -1,5 +1,13 @@
 # Campus Lost and Found
 
+## Sprint 3 enhancements
+
+- Category filtering combines with search, report type, status and My reports.
+- Report owners can edit report details with the same validation as new reports. Other accounts cannot edit them, and editing preserves ownership and returned status.
+- Edit forms retain invalid submissions and provide a Cancel link. The filter layout stacks on mobile screens.
+
+These changes require the Sprint 3 PR to be merged and its deployment verified before they are claimed as live. Regression coverage includes invalid categories, combined filters, owner-only edits, CSRF, validation failures and preserved return status.
+
 ## Sprint 2 automation
 
 See [CICD.md](CICD.md) for workflow behavior, authentication variables, rollback handling and required release evidence. Automated deployment is being implemented; a successful live pipeline run is not yet claimed.

@@ -111,3 +111,65 @@ def test_persistence_across_app_instances(tmp_path):
     one=create_app(config);c=one.test_client();register(c);report(c)
     two=create_app(config)
     assert b'Blue Bottle' in two.test_client().get('/').data
+
+
+# AI-assisted Sprint 3 regression tests cover filters and owner-edit boundaries.
+def test_category_combines_with_existing_filters(client):
+    register(client)
+    report(client, title='Library Keys', category='Keys')
+    report(client, title='Library Book', category='Books')
+    data = client.get('/?category=Keys&q=library&kind=Found&status=open&mine=1').data
+    assert b'Library Keys' in data and b'Library Book' not in data
+    assert b'value="Keys" selected' in data
+    assert client.get('/?category=invalid').status_code == 400
+
+
+def test_owner_edit_updates_fields_and_preserves_status(client, app):
+    register(client)
+    report(client)
+    with app.app_context():
+        item_id = db.session.scalar(select(Item.id))
+    post(client, f'/items/{item_id}/status', {'status': 'returned'})
+    response = client.get(f'/items/{item_id}/edit')
+    assert response.status_code == 200 and b'Blue Bottle' in response.data
+    result = post(client, f'/items/{item_id}/edit', {
+        'kind': 'Lost', 'title': 'Updated Keys', 'category': 'Keys',
+        'location': 'Gym', 'description': 'Silver key ring', 'event_date': '2026-11-15',
+        'returned': 'false', 'user_id': '999'})
+    assert b'Report updated.' in result.data
+    with app.app_context():
+        item = db.session.get(Item, item_id)
+        assert item.title == 'Updated Keys' and item.category == 'Keys'
+        assert item.location == 'Gym' and item.kind == 'Lost'
+        assert item.returned and item.user_id != 999
+
+
+def test_edit_rejects_invalid_data_without_partial_changes(client, app):
+    register(client)
+    report(client)
+    with app.app_context():
+        item_id = db.session.scalar(select(Item.id))
+    for invalid in [{'category': 'bad'}, {'title': ''}, {'event_date': 'bad'},
+                    {'event_date': (date.today()+timedelta(days=1)).isoformat()}]:
+        result = post(client, f'/items/{item_id}/edit', {
+            'kind': 'Found', 'title': 'Changed title', 'category': 'Other',
+            'location': 'Library', 'description': 'Description',
+            'event_date': '2026-11-15', **invalid})
+        assert b'Save changes' in result.data
+        with app.app_context():
+            assert db.session.get(Item, item_id).title == 'Blue Bottle'
+
+
+def test_edit_requires_owner_and_csrf(client, app):
+    register(client)
+    report(client)
+    with app.app_context():
+        item_id = db.session.scalar(select(Item.id))
+    assert client.post(f'/items/{item_id}/edit', data={}).status_code == 400
+    post(client, '/logout')
+    assert client.get(f'/items/{item_id}/edit').status_code == 302
+    register(client, 'other@example.com')
+    assert client.get(f'/items/{item_id}/edit').status_code == 404
+    assert post(client, f'/items/{item_id}/edit', {'title': 'Stolen'}).status_code == 404
+    with app.app_context():
+        assert db.session.get(Item, item_id).title == 'Blue Bottle'
