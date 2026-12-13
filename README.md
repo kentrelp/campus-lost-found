@@ -1,16 +1,33 @@
 # Campus Lost and Found
 
-## Sprint 3 enhancements
+## Final project status
 
-- Category filtering combines with search, report type, status and My reports.
-- Report owners can edit report details with the same validation as new reports. Other accounts cannot edit them, and editing preserves ownership and returned status.
-- Edit forms retain invalid submissions and provide a Cancel link. The filter layout stacks on mobile screens.
+The MVP and two additional features are deployed:
+- Category filtering combined with search and existing filters.
+- Owner-only report editing with shared validation and preserved returned status.
 
-These changes require the Sprint 3 PR to be merged and its deployment verified before they are claimed as live. Regression coverage includes invalid categories, combined filters, owner-only edits, CSRF, validation failures and preserved return status.
+All 20 automated tests passed locally. GitHub Actions testing, Docker checks,
+and automated deployment passed. Live category filtering, editing, and
+preserved returned status were manually checked by the student.
 
-## Sprint 2 automation
+### Release evidence
 
-See [CICD.md](CICD.md) for workflow behavior, authentication variables, rollback handling and required release evidence. Automated deployment is being implemented; a successful live pipeline run is not yet claimed.
+- Sprint 2 PR: https://github.com/kentrelp/campus-lost-found/pull/4
+- Test-summary correction: https://github.com/kentrelp/campus-lost-found/pull/5
+- Sprint 3 PR: https://github.com/kentrelp/campus-lost-found/pull/6
+- Successful release: https://github.com/kentrelp/campus-lost-found/actions/runs/49071867915
+- Sprint 2 review: https://kpsworkspace-43419459.atlassian.net/wiki/spaces/CLF/pages/2228225
+- Sprint 3 review: https://kpsworkspace-43419459.atlassian.net/wiki/spaces/CLF/pages/2260993
+
+See CICD.md for authentication variables, deployment behavior and rollback.
+Rollback control flow was tested with simulated cloud commands; a live
+rollback was not demonstrated. Automated tests currently use SQLite,
+so PostgreSQL-specific automated coverage remains a limitation.
+
+Jira and Confluence require signed-in access. Instructor invitations have
+been sent; successful reviewer access and acceptance of this alternative
+to public viewing must be confirmed.
+
 
 A simple campus board for lost and found items. Visitors can search reports; signed-in users can post items and mark their own reports returned. This is the replacement MVP selected by the user on November 29, 2026. Instructor acceptance of a project change is not implied.
 
@@ -106,4 +123,4 @@ Work belongs on feature/lost-found-mvp and is proposed through a pull request be
 - PROJECT_NOTES.md explains scope and decisions.
 - BACKLOG.csv contains MVP stories and acceptance criteria for import.
 
-The connected Atlassian site is currently unavailable, so public Jira and Confluence links remain incomplete. The full Resource 1 and original proposal were not provided. Existing Fairway Match, budget, and scheduling prototypes are separate and are not part of this submission.
+Jira and Confluence are available through the project links above. The course CI/CD and final-project requirements were reviewed during Sprint 2 planning. Existing Fairway Match, budget, and scheduling prototypes are separate and are not part of this submission.

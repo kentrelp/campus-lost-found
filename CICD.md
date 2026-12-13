@@ -1,6 +1,6 @@
 # Sprint 2: Production Ready
 
-Status: implementation prepared; successful automated cloud deployment is **not yet verified**.
+Status: automated deployment verified in GitHub Actions run 49068618710, attempt 2. Sprint 3 release run 49071867915 also succeeded.
 
 The workflow runs pytest, checks the release script, builds Docker and verifies container `/health` on every push and pull request. Only a push to main can run the deployment job, and it depends on passing tests. PRs have no cloud credentials. Production deployments are serialized without cancelling an in-flight release.
 
@@ -16,7 +16,7 @@ The existing service must retain `APP_ENV=production`, its Cloud SQL connection,
 
 `scripts/deploy.sh` captures the existing traffic allocation, deploys a candidate revision with no normal traffic, checks its tagged `/health`, then routes traffic to it. If promotion or production health fails, it attempts to restore the prior allocation and exits with failure. Failed rollback is reported for manual intervention. Temporary tags are removed. Schema migrations are not reversed; this pipeline is for backward-compatible changes.
 
-`test_deploy.py` exercises the actual shell script with fake cloud commands: success, unhealthy candidate, failed traffic promotion and unhealthy production. These tests prove control flow, not cloud IAM or connectivity. A successful live Actions run is still required.
+`test_deploy.py` exercises the actual shell script with fake cloud commands: success, unhealthy candidate, failed traffic promotion and unhealthy production. These tests prove control flow, not cloud IAM or connectivity. Successful live Actions runs are linked in README.md.
 
 ## Review evidence required before closing the sprint
 
@@ -26,6 +26,6 @@ The existing service must retain `APP_ENV=production`, its Cloud SQL connection,
 - Retrospective: what worked, what failed, and one specific next-sprint improvement.
 - Actual student time logs; estimates must be labelled as estimates.
 
-Sprint 3 plans category filtering and owner-only report editing, with regression tests and UI polish. Keep these as planned until implemented. Instructor Jira access remains unresolved until the instructor confirms it.
+Sprint 3 delivered category filtering and owner-only report editing with regression tests and form improvements. Instructor Jira access remains unresolved until the instructor confirms it.
 
 References: [Google authentication action](https://github.com/google-github-actions/auth), [Cloud Run traffic and rollback](https://docs.cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration).
